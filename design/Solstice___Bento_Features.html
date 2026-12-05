@@ -1,0 +1,331 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solstice — Features &amp; Capabilities</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4e3884d9a6177b3c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'hero-surface': '#0B0B0C',
+        'on-hero-surface': '#FAF7F2',
+        'paper': '#FAF7F2',
+        'surface': '#FAF7F2',
+        'on-surface': '#1A1917',
+        'ink': '#1A1917',
+        'card': '#FFFFFF',
+        'on-card': '#1A1917',
+        'muted': '#6B6862',
+        'border': '#E8E4DC',
+        'accent': '#E8A33D',
+        'on-accent': '#1A1917',
+        'primary': '#1A1917',
+        'on-primary': '#FFFFFF',
+        'moonlight': '#7FB3D5',
+        'on-moonlight': '#0B0B0C',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"DM Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.1px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Wix+Madefor+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes riseIn {
+      0% { opacity: 0; transform: translateY(12px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+    .rise-card {
+      animation: riseIn 220ms cubic-bezier(0.2, 0, 0, 1) both;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none; }
+      .rise-card { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink font-body antialiased">
+  <div class="min-h-screen bg-paper text-ink flex flex-col">
+
+    <!-- Top Navigation (matches Hero shell) -->
+    <header class="w-full bg-hero-surface text-on-hero-surface border-b border-ink">
+      <div class="max-w-6xl mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <a href="#top" class="inline-flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-sm">
+          <!-- COMPONENT: badge-dot -->
+          <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Solstice ambient status" class="inline-block w-2 h-2 rounded-full bg-accent"></span>
+          <span data-design-text-token="title-lg" class="font-display text-title-lg text-on-hero-surface tracking-tight">Solstice</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#light" class="font-body text-body-sm text-border transition-colors duration-state-change ease-state-change hover:text-on-hero-surface">
+            <span data-design-text-token="body-sm">Light</span>
+          </a>
+          <a href="#climate" class="font-body text-body-sm text-border transition-colors duration-state-change ease-state-change hover:text-on-hero-surface">
+            <span data-design-text-token="body-sm">Climate</span>
+          </a>
+          <a href="#demo" class="font-body text-body-sm text-border transition-colors duration-state-change ease-state-change hover:text-on-hero-surface">
+            <span data-design-text-token="body-sm">Demo</span>
+          </a>
+          <a href="#specs" class="font-body text-body-sm text-on-hero-surface transition-colors duration-state-change ease-state-change hover:text-accent">
+            <span data-design-text-token="body-sm">Specs</span>
+          </a>
+          <a href="#pricing" class="font-body text-body-sm text-border transition-colors duration-state-change ease-state-change hover:text-on-hero-surface">
+            <span data-design-text-token="body-sm">Pricing</span>
+          </a>
+          <a href="#faq" class="font-body text-body-sm text-border transition-colors duration-state-change ease-state-change hover:text-on-hero-surface">
+            <span data-design-text-token="body-sm">FAQ</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-md">
+          <!-- COMPONENT: button-accent -->
+          <button data-component-id="button-accent" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center bg-accent text-on-accent rounded px-5 py-2.5 font-label transition-opacity duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+            <span data-design-text-token="label-lg" class="text-label-lg">Get Solstice</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Velocity Marquee Strip -->
+    <div class="w-full bg-hero-surface text-on-hero-surface border-b border-ink overflow-hidden py-gutter-md" aria-label="Live telemetry range">
+      <div class="marquee-track items-center gap-gutter-xl">
+        <div class="flex items-center gap-gutter-xl pr-gutter-xl whitespace-nowrap">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-accent tabular-nums">2700K · 6500K · 21°C · 45% RH</span>
+          <span class="inline-block w-1.5 h-1.5 rounded-full bg-muted"></span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-border tabular-nums">2700K · 6500K · 21°C · 45% RH</span>
+          <span class="inline-block w-1.5 h-1.5 rounded-full bg-accent"></span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-border tabular-nums">2700K · 6500K · 21°C · 45% RH</span>
+          <span class="inline-block w-1.5 h-1.5 rounded-full bg-muted"></span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-accent tabular-nums">2700K · 6500K · 21°C · 45% RH</span>
+          <span class="inline-block w-1.5 h-1.5 rounded-full bg-muted"></span>
+        </div>
+        <div class="flex items-center gap-gutter-xl pr-gutter-xl whitespace-nowrap" aria-hidden="true">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-accent tabular-nums">2700K · 6500K · 21°C · 45% RH</span>
+          <span class="inline-block w-1.5 h-1.5 rounded-full bg-muted"></span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-border tabular-nums">2700K · 6500K · 21°C · 45% RH</span>
+          <span class="inline-block w-1.5 h-1.5 rounded-full bg-accent"></span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-border tabular-nums">2700K · 6500K · 21°C · 45% RH</span>
+          <span class="inline-block w-1.5 h-1.5 rounded-full bg-muted"></span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-accent tabular-nums">2700K · 6500K · 21°C · 45% RH</span>
+          <span class="inline-block w-1.5 h-1.5 rounded-full bg-muted"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main: 6-Tile Bento Features Grid -->
+    <main id="top" class="flex-1 max-w-6xl w-full mx-auto px-gutter-lg py-section flex flex-col gap-gutter-xl">
+
+      <div class="max-w-2xl flex flex-col gap-gutter-sm">
+        <span data-component-id="typography-label" data-component-type="typography" data-component-variant="label" data-design-text-token="label-md" class="font-label text-label-md text-muted uppercase tracking-wider">CAPABILITIES · SIX SYSTEMS</span>
+        <h1 data-component-id="typography-headline" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-ink text-balance">Built to sense, never to interrupt.</h1>
+        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-muted text-pretty">Every component inside Solstice One works quietly in the background—pairing precision room sensing with local-first control and enduring materials.</p>
+      </div>
+
+      <!-- Mixed-Size 12-Column Bento Grid -->
+      <section aria-label="Bento features" class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-stretch">
+
+        <!-- Tile 1: Sensor (7 cols) -->
+        <article data-component-id="card-bento-wide" data-component-type="card" data-component-variant="elevated" style="animation-delay: 0ms;" class="rise-card md:col-span-7 bg-card text-on-card border border-border rounded-md p-gutter-xl h-full flex flex-col justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-muted uppercase">01 · Sensor</span>
+              <span class="material-symbols-outlined text-ink text-[22px]" aria-hidden="true">sensors</span>
+            </div>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Ambient lux and thermal array</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-muted text-pretty max-w-xl">An optical photodiode and solid-state hygrometer sample room light, temperature, and humidity every ten seconds without a camera or microphone.</p>
+          </div>
+          <div class="pt-gutter-md border-t border-border grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted uppercase block">Colour range</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-ink tabular-nums">2200–6500K</span>
+            </div>
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted uppercase block">Thermal</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-ink tabular-nums">±0.1°C</span>
+            </div>
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted uppercase block">Humidity</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-ink tabular-nums">±1.5% RH</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Tile 2: App (5 cols, dark contrast card) -->
+        <article data-component-id="card-dark-feature" data-component-type="card" data-component-variant="filled" style="animation-delay: 60ms;" class="rise-card md:col-span-5 bg-hero-surface text-on-hero-surface rounded-md p-gutter-xl h-full flex flex-col justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-accent uppercase">02 · App</span>
+              <span class="material-symbols-outlined text-accent text-[22px]" aria-hidden="true">tune</span>
+            </div>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-hero-surface">Optional companion, never required</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-border text-pretty">Set your wake window once or leave it automatic. Tap the glass dome to dim or hold to pause without opening your phone.</p>
+          </div>
+          <div class="pt-gutter-md border-t border-ink flex items-center justify-between gap-gutter-md">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-border tabular-nums">07:00 Morning · 21:30 Dusk</span>
+            <span class="inline-block w-2 h-2 rounded-full bg-accent"></span>
+          </div>
+        </article>
+
+        <!-- Tile 3: Matter (4 cols) -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" style="animation-delay: 120ms;" class="rise-card md:col-span-4 bg-card text-on-card border border-border rounded-md p-gutter-lg h-full flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-muted uppercase">03 · Matter</span>
+              <span class="material-symbols-outlined text-ink text-[22px]" aria-hidden="true">hub</span>
+            </div>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-ink">Native Thread &amp; Matter 1.3</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-muted text-pretty">Pairs directly with Apple Home, Home Assistant, and local border routers over an encrypted mesh—no proprietary bridge needed.</p>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted uppercase pt-gutter-sm border-t border-border">Works offline on LAN</span>
+        </article>
+
+        <!-- Tile 4: Energy (4 cols) -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" style="animation-delay: 180ms;" class="rise-card md:col-span-4 bg-card text-on-card border border-border rounded-md p-gutter-lg h-full flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-muted uppercase">04 · Energy</span>
+              <span class="material-symbols-outlined text-ink text-[22px]" aria-hidden="true">bolt</span>
+            </div>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-ink">4.2W typical draw</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-muted text-pretty">High-efficacy dual-channel LEDs and an ultra-low-power sensing core draw less electricity in a year than a single kettle boil.</p>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted uppercase pt-gutter-sm border-t border-border tabular-nums">USB-C PD · 0.3W standby</span>
+        </article>
+
+        <!-- Tile 5: Privacy (4 cols) -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" style="animation-delay: 240ms;" class="rise-card md:col-span-4 bg-card text-on-card border border-border rounded-md p-gutter-lg h-full flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-muted uppercase">05 · Privacy</span>
+              <span class="material-symbols-outlined text-ink text-[22px]" aria-hidden="true">shield_lock</span>
+            </div>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-ink">Local-first by hardware</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-muted text-pretty">No microphones, no cameras, and no mandatory cloud account. Every circadian calculation and sensor log stays inside your home.</p>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted uppercase pt-gutter-sm border-t border-border">Zero telemetry upload</span>
+        </article>
+
+        <!-- Tile 6: Materials (12 cols) -->
+        <article data-component-id="card-bento-banner" data-component-type="card" data-component-variant="elevated" style="animation-delay: 300ms;" class="rise-card md:col-span-12 bg-card text-on-card border border-border rounded-md p-gutter-xl flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <div class="flex items-center gap-gutter-md">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-muted uppercase">06 · Materials</span>
+              <span class="inline-block w-1.5 h-1.5 rounded-full bg-accent"></span>
+            </div>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Hand-frosted glass and bead-blasted aluminum</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-muted text-pretty">Built without painted plastics or glued seams. The borosilicate dome twists off cleanly for dusting or future servicing, resting on CNC-machined 6061-T6 aluminum.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-ink bg-paper border border-border rounded-sm px-3 py-1.5">Borosilicate 3.3</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-ink bg-paper border border-border rounded-sm px-3 py-1.5">6061-T6 Aluminum</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-ink bg-paper border border-border rounded-sm px-3 py-1.5">Braided linen cord</span>
+          </div>
+        </article>
+
+      </section>
+
+    </main>
+
+    <!-- Footer (matches Hero shell) -->
+    <footer class="w-full bg-hero-surface text-on-hero-surface border-t border-ink">
+      <div class="max-w-6xl mx-auto px-gutter-lg py-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-block w-2 h-2 rounded-full bg-accent"></span>
+          <span data-design-text-token="title-md" class="font-display text-title-md text-on-hero-surface">Solstice</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-border ml-gutter-sm">Solstice One · Designed for calm rooms.</span>
+        </div>
+
+        <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-gutter-lg">
+          <a href="#light" class="font-body text-body-sm text-border hover:text-on-hero-surface">
+            <span data-design-text-token="body-sm">Light</span>
+          </a>
+          <a href="#climate" class="font-body text-body-sm text-border hover:text-on-hero-surface">
+            <span data-design-text-token="body-sm">Climate</span>
+          </a>
+          <a href="#demo" class="font-body text-body-sm text-border hover:text-on-hero-surface">
+            <span data-design-text-token="body-sm">Demo</span>
+          </a>
+          <a href="#specs" class="font-body text-body-sm text-border hover:text-on-hero-surface">
+            <span data-design-text-token="body-sm">Specs</span>
+          </a>
+          <a href="#pricing" class="font-body text-body-sm text-border hover:text-on-hero-surface">
+            <span data-design-text-token="body-sm">Pricing</span>
+          </a>
+          <a href="#faq" class="font-body text-body-sm text-border hover:text-on-hero-surface">
+            <span data-design-text-token="body-sm">FAQ</span>
+          </a>
+        </nav>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

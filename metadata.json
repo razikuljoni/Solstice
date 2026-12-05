@@ -1,0 +1,6 @@
+{
+  "name": "Solstice — Light that knows the room.",
+  "description": "Solstice One ambient circadian lamp and passive room climate instrument. No screen, no noise, local-first over Matter and Thread.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

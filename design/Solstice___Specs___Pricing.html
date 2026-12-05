@@ -1,0 +1,502 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solstice — Specs, Pricing &amp; FAQ</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4e3884d9a6177b3c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'hero-surface': '#0B0B0C',
+        'on-hero-surface': '#FAF7F2',
+        'paper': '#FAF7F2',
+        'surface': '#FAF7F2',
+        'on-surface': '#1A1917',
+        'ink': '#1A1917',
+        'card': '#FFFFFF',
+        'on-card': '#1A1917',
+        'muted': '#6B6862',
+        'border': '#E8E4DC',
+        'accent': '#E8A33D',
+        'on-accent': '#1A1917',
+        'primary': '#1A1917',
+        'on-primary': '#FFFFFF',
+        'moonlight': '#7FB3D5',
+        'on-moonlight': '#0B0B0C',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"DM Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.1px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Wix+Madefor+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-paper text-ink font-body antialiased">
+  <div class="min-h-screen bg-paper text-ink flex flex-col">
+
+    <!-- Top Navigation (matches Hero shell) -->
+    <header class="w-full bg-hero-surface text-on-hero-surface border-b border-ink">
+      <div class="max-w-6xl mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <a href="#top" class="inline-flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-sm">
+          <!-- COMPONENT: badge-dot -->
+          <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Solstice ambient status" class="inline-block w-2 h-2 rounded-full bg-accent"></span>
+          <span data-design-text-token="title-lg" class="font-display text-title-lg text-on-hero-surface tracking-tight">Solstice</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#light" class="font-body text-body-sm text-border transition-colors duration-state-change ease-state-change hover:text-on-hero-surface">
+            <span data-design-text-token="body-sm">Light</span>
+          </a>
+          <a href="#climate" class="font-body text-body-sm text-border transition-colors duration-state-change ease-state-change hover:text-on-hero-surface">
+            <span data-design-text-token="body-sm">Climate</span>
+          </a>
+          <a href="#demo" class="font-body text-body-sm text-border transition-colors duration-state-change ease-state-change hover:text-on-hero-surface">
+            <span data-design-text-token="body-sm">Demo</span>
+          </a>
+          <a href="#specs" class="font-body text-body-sm text-on-hero-surface transition-colors duration-state-change ease-state-change hover:text-accent">
+            <span data-design-text-token="body-sm">Specs</span>
+          </a>
+          <a href="#pricing" class="font-body text-body-sm text-on-hero-surface transition-colors duration-state-change ease-state-change hover:text-accent">
+            <span data-design-text-token="body-sm">Pricing</span>
+          </a>
+          <a href="#faq" class="font-body text-body-sm text-on-hero-surface transition-colors duration-state-change ease-state-change hover:text-accent">
+            <span data-design-text-token="body-sm">FAQ</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-md">
+          <!-- COMPONENT: button-accent -->
+          <button data-component-id="button-accent" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center bg-accent text-on-accent rounded px-5 py-2.5 font-label transition-opacity duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+            <span data-design-text-token="label-lg" class="text-label-lg">Get Solstice</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1 max-w-6xl w-full mx-auto px-gutter-lg py-section flex flex-col gap-section">
+
+      <!-- Section 1: Technical Specifications Table -->
+      <section id="specs" class="flex flex-col gap-gutter-xl">
+        <div class="max-w-2xl flex flex-col gap-gutter-sm">
+          <span data-component-id="typography-label" data-component-type="typography" data-component-variant="label" data-design-text-token="label-md" class="font-label text-label-md text-muted uppercase tracking-wider">SPECIFICATIONS · SOLSTICE ONE</span>
+          <h1 data-component-id="typography-headline" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-ink text-balance">Measured down to the gram.</h1>
+        </div>
+
+        <div class="bg-card border border-border rounded-md overflow-hidden">
+          <dl class="divide-y divide-border">
+            <div class="px-gutter-xl py-gutter-md grid grid-cols-1 sm:grid-cols-12 gap-gutter-sm items-baseline">
+              <dt data-design-text-token="label-md" class="sm:col-span-4 font-label text-label-md text-muted uppercase">Colour temperature</dt>
+              <dd data-design-text-token="title-md" class="sm:col-span-8 font-title text-title-md text-ink tabular-nums">2200–6500K</dd>
+            </div>
+            <div class="px-gutter-xl py-gutter-md grid grid-cols-1 sm:grid-cols-12 gap-gutter-sm items-baseline">
+              <dt data-design-text-token="label-md" class="sm:col-span-4 font-label text-label-md text-muted uppercase">Peak output</dt>
+              <dd data-design-text-token="title-md" class="sm:col-span-8 font-title text-title-md text-ink tabular-nums">1100 lumens</dd>
+            </div>
+            <div class="px-gutter-xl py-gutter-md grid grid-cols-1 sm:grid-cols-12 gap-gutter-sm items-baseline">
+              <dt data-design-text-token="label-md" class="sm:col-span-4 font-label text-label-md text-muted uppercase">Colour rendering</dt>
+              <dd data-design-text-token="title-md" class="sm:col-span-8 font-title text-title-md text-ink tabular-nums">CRI 95</dd>
+            </div>
+            <div class="px-gutter-xl py-gutter-md grid grid-cols-1 sm:grid-cols-12 gap-gutter-sm items-baseline">
+              <dt data-design-text-token="label-md" class="sm:col-span-4 font-label text-label-md text-muted uppercase">Connectivity</dt>
+              <dd data-design-text-token="title-md" class="sm:col-span-8 font-title text-title-md text-ink">Matter + Thread + Wi-Fi + Bluetooth</dd>
+            </div>
+            <div class="px-gutter-xl py-gutter-md grid grid-cols-1 sm:grid-cols-12 gap-gutter-sm items-baseline">
+              <dt data-design-text-token="label-md" class="sm:col-span-4 font-label text-label-md text-muted uppercase">Power input</dt>
+              <dd data-design-text-token="title-md" class="sm:col-span-8 font-title text-title-md text-ink tabular-nums">USB-C 12W</dd>
+            </div>
+            <div class="px-gutter-xl py-gutter-md grid grid-cols-1 sm:grid-cols-12 gap-gutter-sm items-baseline">
+              <dt data-design-text-token="label-md" class="sm:col-span-4 font-label text-label-md text-muted uppercase">Diameter</dt>
+              <dd data-design-text-token="title-md" class="sm:col-span-8 font-title text-title-md text-ink tabular-nums">148mm</dd>
+            </div>
+            <div class="px-gutter-xl py-gutter-md grid grid-cols-1 sm:grid-cols-12 gap-gutter-sm items-baseline">
+              <dt data-design-text-token="label-md" class="sm:col-span-4 font-label text-label-md text-muted uppercase">Weight</dt>
+              <dd data-design-text-token="title-md" class="sm:col-span-8 font-title text-title-md text-ink tabular-nums">320g</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- Section 2: Pricing (3 Tiers) + Finish/Quantity Configurator -->
+      <section id="pricing" class="pt-gutter-lg border-t border-border flex flex-col gap-gutter-xl">
+        <div class="max-w-2xl flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-muted uppercase tracking-wider">PRICING · DIRECT</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-ink text-balance">Simple hardware, no subscription.</h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-muted text-pretty">Every unit includes a two-metre braided linen USB-C cable, universal power adapter, and a two-year hardware warranty.</p>
+        </div>
+
+        <!-- 3 Pricing Tiers -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Tier 1: One -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-card text-on-card border border-border rounded-md p-gutter-xl h-full flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-muted uppercase">Tier 01</span>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">One</h3>
+              <p data-design-text-token="display-lg" class="font-display text-display-lg-mobile text-ink tabular-nums">$189</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-muted text-pretty">Single Solstice One orb lamp with built-in ambient lux, temperature, and humidity sensing.</p>
+            </div>
+            <button type="button" data-select-tier="one" class="tier-select-btn bg-paper text-ink border border-border rounded px-5 py-2.5 font-label transition-colors duration-state-change ease-state-change hover:border-ink">
+              <span data-design-text-token="label-lg" class="text-label-lg">Select One</span>
+            </button>
+          </article>
+
+          <!-- Tier 2: One + Sensor -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-card text-on-card border-2 border-accent rounded-md p-gutter-xl h-full flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-muted uppercase">Tier 02</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-accent text-on-accent rounded-sm px-2.5 py-0.5 uppercase">Most chosen</span>
+              </div>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">One + Sensor</h3>
+              <p data-design-text-token="display-lg" class="font-display text-display-lg-mobile text-ink tabular-nums">$249</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-muted text-pretty">Solstice One paired with a wireless remote room puck for across-the-room thermal and light accuracy.</p>
+            </div>
+            <button type="button" data-select-tier="sensor" class="tier-select-btn bg-accent text-on-accent rounded px-5 py-2.5 font-label transition-opacity duration-state-change ease-state-change hover:opacity-90">
+              <span data-design-text-token="label-lg" class="text-label-lg">Select One + Sensor</span>
+            </button>
+          </article>
+
+          <!-- Tier 3: Duo -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-card text-on-card border border-border rounded-md p-gutter-xl h-full flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-muted uppercase">Tier 03</span>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Duo</h3>
+              <p data-design-text-token="display-lg" class="font-display text-display-lg-mobile text-ink tabular-nums">$329</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-muted text-pretty">Two Solstice One units synced over Thread so bedroom and study follow the same calm daily curve.</p>
+            </div>
+            <button type="button" data-select-tier="duo" class="tier-select-btn bg-paper text-ink border border-border rounded px-5 py-2.5 font-label transition-colors duration-state-change ease-state-change hover:border-ink">
+              <span data-design-text-token="label-lg" class="text-label-lg">Select Duo</span>
+            </button>
+          </article>
+        </div>
+
+        <!-- Finish / Quantity Configurator with Live Price -->
+        <div class="bg-card border border-border rounded-md p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-muted uppercase">Configure your order</span>
+              <h3 id="config-summary-title" data-design-text-token="title-lg" class="font-title text-title-lg text-ink">One + Sensor · Matte Charcoal</h3>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+              <!-- Finish Selector -->
+              <div class="flex flex-col gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted uppercase">Base finish</span>
+                <div class="flex flex-wrap gap-gutter-sm">
+                  <button type="button" data-finish="Matte Charcoal" class="finish-btn bg-primary text-on-primary rounded px-4 py-2 font-label text-label-md">
+                    <span data-design-text-token="label-md" class="text-label-md">Matte Charcoal</span>
+                  </button>
+                  <button type="button" data-finish="Warm Stone" class="finish-btn bg-paper text-ink border border-border rounded px-4 py-2 font-label text-label-md hover:border-ink">
+                    <span data-design-text-token="label-md" class="text-label-md">Warm Stone</span>
+                  </button>
+                  <button type="button" data-finish="Brushed Bronze" class="finish-btn bg-paper text-ink border border-border rounded px-4 py-2 font-label text-label-md hover:border-ink">
+                    <span data-design-text-token="label-md" class="text-label-md">Brushed Bronze</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Quantity Stepper -->
+              <div class="flex flex-col gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted uppercase">Quantity</span>
+                <div class="inline-flex items-center gap-gutter-md bg-paper border border-border rounded px-3 py-1.5 w-fit">
+                  <button type="button" id="qty-minus" aria-label="Decrease quantity" class="w-8 h-8 flex items-center justify-center rounded-sm text-ink hover:bg-card font-label text-label-lg">
+                    <span data-design-text-token="label-lg" class="text-label-lg">−</span>
+                  </button>
+                  <span id="qty-value" data-design-text-token="title-md" class="font-title text-title-md text-ink tabular-nums min-w-[2ch] text-center">1</span>
+                  <button type="button" id="qty-plus" aria-label="Increase quantity" class="w-8 h-8 flex items-center justify-center rounded-sm text-ink hover:bg-card font-label text-label-lg">
+                    <span data-design-text-token="label-lg" class="text-label-lg">+</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Total & Order CTA -->
+          <div class="lg:col-span-4 bg-paper border border-border rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-baseline justify-between gap-gutter-md">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-muted uppercase">Total</span>
+              <span id="live-price" data-design-text-token="headline-md" class="font-headline text-headline-md text-ink tabular-nums">$249</span>
+            </div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-muted">Ships in 3 business days. Free 30-day home trial.</span>
+            <!-- COMPONENT: button-accent -->
+            <button data-component-id="button-accent" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center bg-accent text-on-accent rounded px-5 py-2.5 font-label transition-opacity duration-state-change ease-state-change hover:opacity-90">
+              <span data-design-text-token="label-lg" class="text-label-lg">Order Solstice</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Small Proof Quotes -->
+      <section aria-label="Early owner notes" class="pt-gutter-lg border-t border-border flex flex-col gap-gutter-lg">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-muted uppercase tracking-wider">FIELD NOTES</span>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <blockquote class="bg-card border border-border rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-ink text-pretty">“The only smart object in our apartment that never asks to be looked at. It simply warms the room as dusk settles.”</p>
+            <footer class="font-label text-label-sm text-muted uppercase">
+              <span data-design-text-token="label-sm">Maren Lindholm · Architect, Copenhagen</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="bg-card border border-border rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-ink text-pretty">“Having 5600K fill at my desk that actually matches the north window makes late-afternoon reading effortless.”</p>
+            <footer class="font-label text-label-sm text-muted uppercase">
+              <span data-design-text-token="label-sm">Kenji Takahashi · Industrial Designer</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="bg-card border border-border rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-ink text-pretty">“Paired over Thread with Home Assistant in under two minutes. Zero cloud dependency, zero fan hum.”</p>
+            <footer class="font-label text-label-sm text-muted uppercase">
+              <span data-design-text-token="label-sm">Nadia Okafor · Systems Engineer</span>
+            </footer>
+          </blockquote>
+        </div>
+      </section>
+
+      <!-- Section 4: FAQ Accordion -->
+      <section id="faq" class="pt-gutter-lg border-t border-border grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <div class="lg:col-span-4 flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-muted uppercase tracking-wider">FAQ</span>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Common questions.</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-muted">Plain answers on setup, materials, and local privacy.</p>
+        </div>
+
+        <div class="lg:col-span-8 bg-card border border-border rounded-md divide-y divide-border">
+          <div class="faq-item">
+            <button type="button" aria-expanded="true" class="faq-trigger w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-ink">Does Solstice require an app or cloud account?</span>
+              <span class="material-symbols-outlined text-muted text-[20px]" aria-hidden="true">expand_less</span>
+            </button>
+            <div class="faq-panel px-gutter-lg pb-gutter-md">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-muted">No. Out of the box, Solstice runs its circadian curve locally and responds to touch on the glass dome. The optional companion app and Matter integration are there if you want custom schedules.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" aria-expanded="false" class="faq-trigger w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-ink">How does the climate sensor stay accurate near a warm lamp?</span>
+              <span class="material-symbols-outlined text-muted text-[20px]" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="faq-panel px-gutter-lg pb-gutter-md hidden">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-muted">The thermal and humidity chamber sits at the bottom of the anodized base, thermally isolated from the upper LED heatsink and ventilated through passive micro-perforations.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" aria-expanded="false" class="faq-trigger w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-ink">Can I use Solstice with Apple Home or Home Assistant?</span>
+              <span class="material-symbols-outlined text-muted text-[20px]" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="faq-panel px-gutter-lg pb-gutter-md hidden">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-muted">Yes. Solstice One ships with Matter 1.3 over Thread and Wi-Fi, exposing both light controls and temperature/humidity readings directly to your local hub.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" aria-expanded="false" class="faq-trigger w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-ink">What is included in the 30-day home trial?</span>
+              <span class="material-symbols-outlined text-muted text-[20px]" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="faq-panel px-gutter-lg pb-gutter-md hidden">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-muted">Live with Solstice for thirty days. If it does not earn its place on your desk or nightstand, return it with a prepaid label for a full refund.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Closing CTA -->
+      <section class="bg-hero-surface text-on-hero-surface rounded-md p-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm max-w-xl">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-accent uppercase">SOLSTICE ONE</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-hero-surface text-balance">Light that knows the room.</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-border">Thirty-day home trial. Free shipping and two-year warranty.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-md shrink-0">
+          <!-- COMPONENT: button-accent -->
+          <button data-component-id="button-accent" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center bg-accent text-on-accent rounded px-5 py-2.5 font-label transition-opacity duration-state-change ease-state-change hover:opacity-90">
+            <span data-design-text-token="label-lg" class="text-label-lg">Get Solstice</span>
+          </button>
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center bg-hero-surface text-on-hero-surface border border-muted rounded px-5 py-2.5 font-label transition-colors duration-state-change ease-state-change hover:border-on-hero-surface">
+            <span data-design-text-token="label-lg" class="text-label-lg">Try the light</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Complete Footer (matches Hero shell) -->
+    <footer class="w-full bg-hero-surface text-on-hero-surface border-t border-ink">
+      <div class="max-w-6xl mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-block w-2 h-2 rounded-full bg-accent"></span>
+            <span data-design-text-token="title-md" class="font-display text-title-md text-on-hero-surface">Solstice</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-border ml-gutter-sm">Solstice One · Designed for calm rooms.</span>
+          </div>
+
+          <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-gutter-lg">
+            <a href="#light" class="font-body text-body-sm text-border hover:text-on-hero-surface">
+              <span data-design-text-token="body-sm">Light</span>
+            </a>
+            <a href="#climate" class="font-body text-body-sm text-border hover:text-on-hero-surface">
+              <span data-design-text-token="body-sm">Climate</span>
+            </a>
+            <a href="#demo" class="font-body text-body-sm text-border hover:text-on-hero-surface">
+              <span data-design-text-token="body-sm">Demo</span>
+            </a>
+            <a href="#specs" class="font-body text-body-sm text-border hover:text-on-hero-surface">
+              <span data-design-text-token="body-sm">Specs</span>
+            </a>
+            <a href="#pricing" class="font-body text-body-sm text-border hover:text-on-hero-surface">
+              <span data-design-text-token="body-sm">Pricing</span>
+            </a>
+            <a href="#faq" class="font-body text-body-sm text-border hover:text-on-hero-surface">
+              <span data-design-text-token="body-sm">FAQ</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="pt-gutter-md border-t border-ink flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-border">Free shipping · 30-day home trial · 2-year warranty</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-border">Local-first · Matter 1.3 &amp; Thread</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var tiers = {
+        one:    { name: 'One',          price: 189 },
+        sensor: { name: 'One + Sensor', price: 249 },
+        duo:    { name: 'Duo',          price: 329 }
+      };
+
+      var state = {
+        tier: 'sensor',
+        finish: 'Matte Charcoal',
+        qty: 1
+      };
+
+      var summaryTitle = document.getElementById('config-summary-title');
+      var qtyValue = document.getElementById('qty-value');
+      var livePrice = document.getElementById('live-price');
+      var tierBtns = document.querySelectorAll('.tier-select-btn');
+      var finishBtns = document.querySelectorAll('.finish-btn');
+
+      function renderConfigurator() {
+        var t = tiers[state.tier];
+        summaryTitle.textContent = t.name + ' · ' + state.finish;
+        qtyValue.textContent = String(state.qty);
+        livePrice.textContent = '$' + (t.price * state.qty);
+      }
+
+      tierBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.tier = btn.getAttribute('data-select-tier');
+          renderConfigurator();
+        });
+      });
+
+      finishBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.finish = btn.getAttribute('data-finish');
+          finishBtns.forEach(function (b) {
+            var active = b.getAttribute('data-finish') === state.finish;
+            b.className = active
+              ? 'finish-btn bg-primary text-on-primary rounded px-4 py-2 font-label text-label-md'
+              : 'finish-btn bg-paper text-ink border border-border rounded px-4 py-2 font-label text-label-md hover:border-ink';
+          });
+          renderConfigurator();
+        });
+      });
+
+      document.getElementById('qty-minus').addEventListener('click', function () {
+        if (state.qty > 1) {
+          state.qty -= 1;
+          renderConfigurator();
+        }
+      });
+
+      document.getElementById('qty-plus').addEventListener('click', function () {
+        if (state.qty < 10) {
+          state.qty += 1;
+          renderConfigurator();
+        }
+      });
+
+      var faqTriggers = document.querySelectorAll('.faq-trigger');
+      faqTriggers.forEach(function (trigger) {
+        trigger.addEventListener('click', function () {
+          var expanded = trigger.getAttribute('aria-expanded') === 'true';
+          var panel = trigger.nextElementSibling;
+          var icon = trigger.querySelector('.material-symbols-outlined');
+          trigger.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+          panel.classList.toggle('hidden', expanded);
+          icon.textContent = expanded ? 'expand_more' : 'expand_less';
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

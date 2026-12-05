@@ -1,0 +1,432 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solstice — Try the light</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4e3884d9a6177b3c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'hero-surface': '#0B0B0C',
+        'on-hero-surface': '#FAF7F2',
+        'paper': '#FAF7F2',
+        'surface': '#FAF7F2',
+        'on-surface': '#1A1917',
+        'ink': '#1A1917',
+        'card': '#FFFFFF',
+        'on-card': '#1A1917',
+        'muted': '#6B6862',
+        'border': '#E8E4DC',
+        'accent': '#E8A33D',
+        'on-accent': '#1A1917',
+        'primary': '#1A1917',
+        'on-primary': '#FFFFFF',
+        'moonlight': '#7FB3D5',
+        'on-moonlight': '#0B0B0C',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"DM Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.1px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Wix+Madefor+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    input[type="range"].solstice-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 9999px;
+      background: #E8E4DC;
+      outline: none;
+    }
+    input[type="range"].solstice-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #1A1917;
+      border: 2px solid #FFFFFF;
+      cursor: pointer;
+    }
+    input[type="range"].solstice-slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #1A1917;
+      border: 2px solid #FFFFFF;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink font-body antialiased">
+  <div class="min-h-screen bg-paper text-ink flex flex-col">
+
+    <!-- Top Navigation (matches Hero shell) -->
+    <header class="w-full bg-hero-surface text-on-hero-surface border-b border-ink">
+      <div class="max-w-6xl mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <a href="#top" class="inline-flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-sm">
+          <!-- COMPONENT: badge-dot -->
+          <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Solstice ambient status" class="inline-block w-2 h-2 rounded-full bg-accent"></span>
+          <span data-design-text-token="title-lg" class="font-display text-title-lg text-on-hero-surface tracking-tight">Solstice</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#light" class="font-body text-body-sm text-border transition-colors duration-state-change ease-state-change hover:text-on-hero-surface">
+            <span data-design-text-token="body-sm">Light</span>
+          </a>
+          <a href="#climate" class="font-body text-body-sm text-border transition-colors duration-state-change ease-state-change hover:text-on-hero-surface">
+            <span data-design-text-token="body-sm">Climate</span>
+          </a>
+          <a href="#demo" class="font-body text-body-sm text-on-hero-surface transition-colors duration-state-change ease-state-change hover:text-accent">
+            <span data-design-text-token="body-sm">Demo</span>
+          </a>
+          <a href="#specs" class="font-body text-body-sm text-border transition-colors duration-state-change ease-state-change hover:text-on-hero-surface">
+            <span data-design-text-token="body-sm">Specs</span>
+          </a>
+          <a href="#pricing" class="font-body text-body-sm text-border transition-colors duration-state-change ease-state-change hover:text-on-hero-surface">
+            <span data-design-text-token="body-sm">Pricing</span>
+          </a>
+          <a href="#faq" class="font-body text-body-sm text-border transition-colors duration-state-change ease-state-change hover:text-on-hero-surface">
+            <span data-design-text-token="body-sm">FAQ</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-md">
+          <!-- COMPONENT: button-accent -->
+          <button data-component-id="button-accent" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center bg-accent text-on-accent rounded px-5 py-2.5 font-label transition-opacity duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+            <span data-design-text-token="label-lg" class="text-label-lg">Get Solstice</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1 max-w-6xl w-full mx-auto px-gutter-lg py-section flex flex-col gap-section">
+
+      <!-- Section 1: Interactive Demo ("Try the light") -->
+      <section id="demo" class="flex flex-col gap-gutter-xl">
+        <div class="max-w-2xl flex flex-col gap-gutter-sm">
+          <span data-component-id="typography-label" data-component-type="typography" data-component-variant="label" data-design-text-token="label-md" class="font-label text-label-md text-muted uppercase tracking-wider">INTERACTIVE DEMO · TRY THE LIGHT</span>
+          <h1 data-component-id="typography-headline" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-ink text-balance">Tune the room in real time.</h1>
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-muted text-pretty">Shift between warm evening amber and crisp daylight, or select a room preset to see how Solstice responds.</p>
+        </div>
+
+        <!-- Demo Widget Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+          <!-- Left: Live Orb Preview Widget (uses moonlight blue #7FB3D5 ONLY inside this widget for cool Kelvin) -->
+          <div class="lg:col-span-5 bg-hero-surface text-on-hero-surface rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-xl">
+            <div class="flex items-center justify-between gap-gutter-md border-b border-ink pb-gutter-md">
+              <span id="demo-scene-label" data-design-text-token="label-md" class="font-label text-label-md text-accent uppercase">SCENE · EVENING</span>
+              <span id="demo-kelvin-pill" data-design-text-token="label-sm" class="font-label text-label-sm bg-accent text-on-accent rounded-sm px-2.5 py-0.5 tabular-nums">2700K</span>
+            </div>
+
+            <!-- Live Solid-Color Orb Preview (no gradients) -->
+            <div class="flex flex-col items-center justify-center py-gutter-lg gap-gutter-md">
+              <div id="orb-dome" class="w-40 h-40 rounded-full bg-accent transition-colors duration-surface-enter ease-surface-enter flex items-center justify-center">
+                <span id="orb-percent" data-design-text-token="title-lg" class="font-title text-title-lg text-on-accent tabular-nums">68%</span>
+              </div>
+              <div class="w-28 h-4 rounded-sm bg-muted"></div>
+            </div>
+
+            <div class="pt-gutter-md border-t border-ink flex items-center justify-between gap-gutter-md">
+              <span id="demo-spectrum-note" data-design-text-token="label-sm" class="font-label text-label-sm text-border">WARM AMBER · DUSK CURVE</span>
+              <span id="demo-status-dot" class="inline-block w-2.5 h-2.5 rounded-full bg-accent"></span>
+            </div>
+          </div>
+
+          <!-- Right: Control Panel + Climate Readout -->
+          <div class="lg:col-span-7 bg-card text-on-card border border-border rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-xl">
+
+            <!-- 4 Scene Preset Buttons -->
+            <div class="flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-muted uppercase">Scene presets</span>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+                <button type="button" data-preset="evening" class="preset-btn bg-primary text-on-primary rounded px-4 py-2.5 font-label text-label-md transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-md" class="text-label-md">Evening</span>
+                </button>
+                <button type="button" data-preset="focus" class="preset-btn bg-paper text-ink border border-border rounded px-4 py-2.5 font-label text-label-md transition-colors duration-state-change ease-state-change hover:border-ink">
+                  <span data-design-text-token="label-md" class="text-label-md">Focus</span>
+                </button>
+                <button type="button" data-preset="sleep" class="preset-btn bg-paper text-ink border border-border rounded px-4 py-2.5 font-label text-label-md transition-colors duration-state-change ease-state-change hover:border-ink">
+                  <span data-design-text-token="label-md" class="text-label-md">Sleep</span>
+                </button>
+                <button type="button" data-preset="party" class="preset-btn bg-paper text-ink border border-border rounded px-4 py-2.5 font-label text-label-md transition-colors duration-state-change ease-state-change hover:border-ink">
+                  <span data-design-text-token="label-md" class="text-label-md">Party</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Sliders -->
+            <div class="flex flex-col gap-gutter-lg">
+              <!-- Colour Temperature Slider -->
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-md">
+                  <label for="kelvin-slider" data-design-text-token="title-md" class="font-title text-title-md text-ink">Colour temperature</label>
+                  <span id="kelvin-readout" data-design-text-token="label-md" class="font-label text-label-md text-ink tabular-nums">2700K</span>
+                </div>
+                <input id="kelvin-slider" type="range" min="2200" max="6500" step="100" value="2700" class="solstice-slider">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted tabular-nums">2200K Warm</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted tabular-nums">6500K Daylight</span>
+                </div>
+              </div>
+
+              <!-- Brightness Slider -->
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-md">
+                  <label for="brightness-slider" data-design-text-token="title-md" class="font-title text-title-md text-ink">Brightness</label>
+                  <span id="brightness-readout" data-design-text-token="label-md" class="font-label text-label-md text-ink tabular-nums">68%</span>
+                </div>
+                <input id="brightness-slider" type="range" min="5" max="100" step="1" value="68" class="solstice-slider">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted tabular-nums">5% Ember</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted tabular-nums">100% Full</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Climate Readout -->
+            <div class="pt-gutter-lg border-t border-border flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-muted uppercase">Live room climate</span>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+                <div class="bg-paper border border-border rounded p-gutter-md flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted uppercase">Temperature</span>
+                  <span data-design-text-token="title-lg" class="font-title text-title-lg text-ink tabular-nums">21.4°C</span>
+                </div>
+                <div class="bg-paper border border-border rounded p-gutter-md flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted uppercase">Humidity</span>
+                  <span data-design-text-token="title-lg" class="font-title text-title-lg text-ink tabular-nums">45%</span>
+                </div>
+                <div class="bg-paper border border-border rounded p-gutter-md flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted uppercase">Air quality</span>
+                  <span data-design-text-token="title-lg" class="font-title text-title-lg text-ink">Good</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Horizontal Lifestyle Gallery (3 Scenes) -->
+      <section aria-label="Lifestyle scenes gallery" class="pt-gutter-lg border-t border-border flex flex-col gap-gutter-lg">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-muted uppercase tracking-wider">IN THE ROOM</span>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-ink">Three hours, three rooms.</h2>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted uppercase">2200K · 5600K · 2400K</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Scene 1: Evening -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-card text-on-card border border-border rounded-md overflow-hidden h-full flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBpNbkQZrsWxAi_E2rImSYchg-W5F43TrqxN9agNZqvTO6rwk5olKqZPZ5KUIpizOlALmDZn0JrU-LpcT73iVuiVOoTYai5LGEdMn6eQI5DpNMRC6e4qtITlknqAiWraPixRGmhPnjEGQtq7YFHVvhGJ7bLa1_Gew0cORWRiq1GHY5F143I1m30ZJNe1qKKfsuztaVQW6wwcXLE9OcSgMu9DtXtmisxzit6VbdOKPPmgPFnutiSUsDp77D3roVtQN8e" alt="Solstice One orb lamp glowing warm amber on a travertine and oak living room shelf at dusk" class="w-full h-56 object-cover" data-stitch-original-src="fdb3728fa72618fc===../../images/solstice_scene_evening.jpg">
+            <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted uppercase">19:30 · Evening</span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-ink">Travertine shelf</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted">Warm 2700K amber softens the living room as daylight fades.</p>
+            </div>
+          </article>
+
+          <!-- Scene 2: Focus -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-card text-on-card border border-border rounded-md overflow-hidden h-full flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAaunE38zVvGNTfO53_kKdyCXlmDNXMQPLGvKZLMJaaQ8_bulWddUueJtRHwYHw_z1bmz56AxI3Jtwj7aCZYDm-t7uFCE-LGb0AxmAB9e0lTphy86vZ4rkq0bds9xZ8xvBAf9idphF7Wg5jt0Sbp4N-W_65b1Oy0PC9QepyorYkGQShZhxi9HvKedoMettG_RtL4u3K3Bm_i8tQ4PVPjuCC18xaImXdyvgkW-KEnGR1F8pU1CPCFYjIXhbtffTl2g" alt="Solstice One orb lamp on a solid oak study desk by a north-facing window in crisp daylight" class="w-full h-56 object-cover" data-stitch-original-src="b9b7d114c8722bd0===../../images/solstice_scene_focus.jpg">
+            <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted uppercase">09:15 · Focus</span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-ink">North-facing study</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted">Balanced 5600K fill matches overcast window light without glare.</p>
+            </div>
+          </article>
+
+          <!-- Scene 3: Sleep -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-card text-on-card border border-border rounded-md overflow-hidden h-full flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBrIuMQ6b9qKV1I0BvaZh29P30qvz5PB5yo4oosCU9uyC7blbAO__KJRmUKtAa6rpByTSV1_M8Rhb4D5aOSJOEiw4kQObGUALtGLq4kGWdWggeaYrkg6OUq3fHcB34-RzvUboDuWPHpLUNoCQbWDunxn-3qi_6PXru_Xu_UVYSMMSGFSfGwgxlHBJs5yVCDzEzVYOyHm-pi_uP5sID-l4MOn_s1Fi0GIWwtsnR9Mej7nB12hoev8TGyZU3G-ns7zg" alt="Solstice One orb lamp dimmed to a low warm ember glow on an oak bedroom nightstand" class="w-full h-56 object-cover" data-stitch-original-src="518417a5e5e830bc===../../images/solstice_scene_sleep.jpg">
+            <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted uppercase">22:45 · Sleep</span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-ink">Bedside oak</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted">Low 2200K ember fades out smoothly on a thirty-minute timer.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer (matches Hero shell) -->
+    <footer class="w-full bg-hero-surface text-on-hero-surface border-t border-ink">
+      <div class="max-w-6xl mx-auto px-gutter-lg py-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-block w-2 h-2 rounded-full bg-accent"></span>
+          <span data-design-text-token="title-md" class="font-display text-title-md text-on-hero-surface">Solstice</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-border ml-gutter-sm">Solstice One · Designed for calm rooms.</span>
+        </div>
+
+        <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-gutter-lg">
+          <a href="#light" class="font-body text-body-sm text-border hover:text-on-hero-surface">
+            <span data-design-text-token="body-sm">Light</span>
+          </a>
+          <a href="#climate" class="font-body text-body-sm text-border hover:text-on-hero-surface">
+            <span data-design-text-token="body-sm">Climate</span>
+          </a>
+          <a href="#demo" class="font-body text-body-sm text-border hover:text-on-hero-surface">
+            <span data-design-text-token="body-sm">Demo</span>
+          </a>
+          <a href="#specs" class="font-body text-body-sm text-border hover:text-on-hero-surface">
+            <span data-design-text-token="body-sm">Specs</span>
+          </a>
+          <a href="#pricing" class="font-body text-body-sm text-border hover:text-on-hero-surface">
+            <span data-design-text-token="body-sm">Pricing</span>
+          </a>
+          <a href="#faq" class="font-body text-body-sm text-border hover:text-on-hero-surface">
+            <span data-design-text-token="body-sm">FAQ</span>
+          </a>
+        </nav>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var presets = {
+        evening: { name: 'EVENING', kelvin: 2700, brightness: 68, note: 'WARM AMBER · DUSK CURVE' },
+        focus:   { name: 'FOCUS',   kelvin: 5600, brightness: 95, note: 'COOL DAYLIGHT · HIGH CLARITY' },
+        sleep:   { name: 'SLEEP',   kelvin: 2200, brightness: 18, note: 'LOW EMBER · NIGHT REST' },
+        party:   { name: 'PARTY',   kelvin: 3200, brightness: 85, note: 'WARM GLOW · SOCIAL ROOM' }
+      };
+
+      var kelvinSlider = document.getElementById('kelvin-slider');
+      var brightnessSlider = document.getElementById('brightness-slider');
+      var kelvinReadout = document.getElementById('kelvin-readout');
+      var brightnessReadout = document.getElementById('brightness-readout');
+      var sceneLabel = document.getElementById('demo-scene-label');
+      var kelvinPill = document.getElementById('demo-kelvin-pill');
+      var orbDome = document.getElementById('orb-dome');
+      var orbPercent = document.getElementById('orb-percent');
+      var spectrumNote = document.getElementById('demo-spectrum-note');
+      var statusDot = document.getElementById('demo-status-dot');
+      var presetBtns = document.querySelectorAll('.preset-btn');
+
+      function updateWidget(kelvin, brightness, sceneName, note) {
+        kelvinReadout.textContent = kelvin + 'K';
+        kelvinPill.textContent = kelvin + 'K';
+        brightnessReadout.textContent = brightness + '%';
+        orbPercent.textContent = brightness + '%';
+        if (sceneName) {
+          sceneLabel.textContent = 'SCENE · ' + sceneName;
+        }
+        if (note) {
+          spectrumNote.textContent = note;
+        } else {
+          spectrumNote.textContent = kelvin >= 4500 ? 'COOL DAYLIGHT · CUSTOM' : 'WARM AMBER · CUSTOM';
+        }
+
+        var isCool = kelvin >= 4500;
+        orbDome.className = isCool
+          ? 'w-40 h-40 rounded-full bg-moonlight transition-colors duration-surface-enter ease-surface-enter flex items-center justify-center'
+          : 'w-40 h-40 rounded-full bg-accent transition-colors duration-surface-enter ease-surface-enter flex items-center justify-center';
+        orbPercent.className = isCool
+          ? 'font-title text-title-lg text-on-moonlight tabular-nums'
+          : 'font-title text-title-lg text-on-accent tabular-nums';
+        kelvinPill.className = isCool
+          ? 'font-label text-label-sm bg-moonlight text-on-moonlight rounded-sm px-2.5 py-0.5 tabular-nums'
+          : 'font-label text-label-sm bg-accent text-on-accent rounded-sm px-2.5 py-0.5 tabular-nums';
+        sceneLabel.className = isCool
+          ? 'font-label text-label-md text-moonlight uppercase'
+          : 'font-label text-label-md text-accent uppercase';
+        statusDot.className = isCool
+          ? 'inline-block w-2.5 h-2.5 rounded-full bg-moonlight'
+          : 'inline-block w-2.5 h-2.5 rounded-full bg-accent';
+      }
+
+      presetBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-preset');
+          var p = presets[key];
+          if (!p) return;
+          kelvinSlider.value = p.kelvin;
+          brightnessSlider.value = p.brightness;
+          updateWidget(p.kelvin, p.brightness, p.name, p.note);
+
+          presetBtns.forEach(function (b) {
+            var active = b.getAttribute('data-preset') === key;
+            b.className = active
+              ? 'preset-btn bg-primary text-on-primary rounded px-4 py-2.5 font-label text-label-md transition-colors duration-state-change ease-state-change'
+              : 'preset-btn bg-paper text-ink border border-border rounded px-4 py-2.5 font-label text-label-md transition-colors duration-state-change ease-state-change hover:border-ink';
+          });
+        });
+      });
+
+      kelvinSlider.addEventListener('input', function () {
+        updateWidget(parseInt(kelvinSlider.value, 10), parseInt(brightnessSlider.value, 10), 'CUSTOM', null);
+      });
+
+      brightnessSlider.addEventListener('input', function () {
+        updateWidget(parseInt(kelvinSlider.value, 10), parseInt(brightnessSlider.value, 10), 'CUSTOM', null);
+      });
+    })();
+  </script>
+
+
+</body></html>
